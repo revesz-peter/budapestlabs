@@ -159,6 +159,7 @@ export function Building() {
               <Diamond className="[--diamond:var(--brand)]" glow={0.7} delay={1.4} />
               redhorse
             </h3>
+            <p lang="en" className="relative mt-2 text-sm italic text-muted-foreground">Cavalry, orchestrated.</p>
             <Quote paragraphs={products.redhorse.quote} />
             <Chips items={products.redhorse.tech} />
           </motion.div>
