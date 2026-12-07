@@ -88,19 +88,14 @@ export function Hero() {
 
   // the rings drift slower than the page scrolls: a quiet depth cue
   const { scrollY } = useScroll();
-  const contourY = useTransform(scrollY, [0, 800], [0, 140]);
+  const contourY = useTransform(scrollY, [0, 800], [0, 180]);
 
   return (
     <section className="relative overflow-hidden">
-      {/* the contour rings from further down the page, denser here: the main cluster with the ochre sun grows
-          out of the top right corner, a quieter one out of the bottom left */}
+      {/* contour rings: the main cluster with the ochre sun in the top right corner, a quieter one bottom left */}
       <motion.div aria-hidden="true" style={{ y: contourY }} className="pointer-events-none absolute inset-0">
-        <Contours
-          sun
-          rings={20}
-          className="absolute -top-72 -right-68 size-160 opacity-80 sm:-top-56 sm:-right-52 sm:size-200 sm:opacity-60 lg:-top-64 lg:-right-56 lg:size-216 lg:opacity-90"
-        />
-        <Contours seed={2.4} rings={12} className="absolute -bottom-72 -left-64 size-160 opacity-60" />
+        <Contours sun className="absolute -top-72 -right-68 size-160 opacity-80 sm:-top-56 sm:-right-52 sm:size-200 sm:opacity-60 lg:-top-64 lg:-right-56 lg:opacity-90" />
+        <Contours seed={2.4} rings={8} className="absolute -bottom-72 -left-64 size-160 opacity-60" />
       </motion.div>
       <div aria-hidden="true" className="from-background pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-t to-transparent" />
 

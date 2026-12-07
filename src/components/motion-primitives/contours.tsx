@@ -51,7 +51,7 @@ export function Contours({ className, rings = 11, seed = 0, sun = false }: Conto
       aria-hidden="true"
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       fill="none"
-      // outer rings wobble past the viewBox when there are many of them: let them show instead of clipping
+      // the outer rings wobble slightly past the viewBox: let them show instead of cutting them off straight
       overflow="visible"
       className={className}
     >
