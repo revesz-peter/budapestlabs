@@ -72,7 +72,7 @@ Landing page for Budapest Labs: a software and AI studio for Hungarian businesse
 - Component: `src/components/landing/theme-toggle.tsx` (Sun/Moon icon button). No keyboard shortcut (a bare "t" shortcut was removed: it fired inside the form's select and fails WCAG 2.1.4)
 - Placed in navbar between language switcher and CTA
 - Uses `useTheme()` from `next-themes`, guards against hydration mismatch with a `useSyncExternalStore` mounted check (eslint forbids setState in an effect)
-- `layout.tsx` wraps content in `<ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>`
+- `layout.tsx` wraps content in `<ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="theme-v2">` (the key was renamed in Dec 2026 so choices saved earlier reset to light)
 - `<html>` has `suppressHydrationWarning` (required by next-themes)
 
 ### Business model & messaging priorities

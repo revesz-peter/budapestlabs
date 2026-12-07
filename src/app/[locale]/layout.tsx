@@ -104,6 +104,8 @@ export default async function LocaleLayout({
                     attribute="class"
                     defaultTheme="light"
                     enableSystem={false}
+                    // a new key resets choices saved before light was made the default for everyone
+                    storageKey="theme-v2"
                 >
                     <NextIntlClientProvider locale={locale} messages={messages}>
                         <ReducedMotion>{children}</ReducedMotion>
