@@ -12,6 +12,8 @@ import { RollText } from "@/components/motion-primitives/roll-text";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 const locales = ["hu", "en", "de"] as const;
+// each language named in itself, for screen readers
+const localeNames = { hu: "Magyar", en: "English", de: "Deutsch" } as const;
 
 export function Navbar() {
   const t = useTranslations("nav");
@@ -20,6 +22,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [menuState, setMenuState] = React.useState(false);
   const [isScrolled, setIsScrolled] = React.useState(false);
+  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
   // thin reading-progress line along the top edge
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -27,7 +30,7 @@ export function Navbar() {
   const menuItems = [
     { name: t("services"), href: "/#services" },
     { name: t("ai"), href: "/#ai" },
-    { name: t("projects"), href: "/#projects" },
+    // { name: t("projects"), href: "/#projects" }, // Building section hidden for now
   ];
 
   React.useEffect(() => {
@@ -37,6 +40,18 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Escape closes the mobile menu and hands focus back to its button
+  React.useEffect(() => {
+    if (!menuState) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuState(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuState]);
 
   function switchLocale(newLocale: (typeof locales)[number]) {
     router.replace(pathname, { locale: newLocale });
@@ -50,6 +65,8 @@ export function Navbar() {
           type="button"
           onClick={() => switchLocale(lang)}
           aria-current={locale === lang ? "true" : undefined}
+          aria-label={localeNames[lang]}
+          lang={lang}
           className={cn(
             "cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium uppercase transition-colors",
             locale === lang
@@ -65,6 +82,12 @@ export function Navbar() {
 
   return (
     <header>
+      <a
+        href="#main"
+        className="bg-foreground text-background fixed top-3 left-3 z-50 -translate-y-20 rounded-full px-4 py-2 text-sm font-medium transition-transform focus:translate-y-0"
+      >
+        {t("skip")}
+      </a>
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
@@ -85,7 +108,7 @@ export function Navbar() {
             <div className="flex w-full justify-between lg:w-auto">
               <LocaleLink
                 href="/"
-                aria-label="home"
+                aria-label={t("home")}
                 onClick={(e) => {
                   if (pathname === "/") {
                     e.preventDefault();
@@ -99,8 +122,10 @@ export function Navbar() {
               </LocaleLink>
 
               <button
+                ref={menuButtonRef}
+                type="button"
                 onClick={() => setMenuState(!menuState)}
-                aria-label={menuState ? "Close Menu" : "Open Menu"}
+                aria-label={menuState ? t("closeMenu") : t("openMenu")}
                 aria-expanded={menuState}
                 className="relative z-20 -m-2.5 -mr-4 block cursor-pointer p-2.5 lg:hidden"
               >

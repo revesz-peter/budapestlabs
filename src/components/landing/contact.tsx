@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Send, Check } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod/v4";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -29,18 +29,19 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 const inputBase =
-  "h-11 rounded-2xl bg-background/70 text-foreground placeholder:text-muted-foreground focus:border-brand/50 focus-visible:ring-4 focus-visible:ring-ochre/50 transition-all duration-200";
+  "h-11 rounded-2xl bg-background/70 text-foreground placeholder:text-muted-foreground focus:border-brand/50 transition-all duration-200";
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ id, message }: { id: string; message?: string }) {
   return (
     <AnimatePresence>
       {message && (
         <motion.p
+          id={id}
           initial={{ opacity: 0, y: -4, height: 0 }}
           animate={{ opacity: 1, y: 0, height: "auto" }}
           exit={{ opacity: 0, y: -4, height: 0 }}
           transition={{ duration: 0.2 }}
-          className="text-xs text-red-400"
+          className="text-destructive text-xs"
         >
           {message}
         </motion.p>
@@ -54,6 +55,11 @@ export function Contact() {
   const tServices = useTranslations("services");
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState(false);
+  // the form is swapped for the thank-you note, so keyboard focus moves to its heading
+  const successRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (submitted) successRef.current?.focus();
+  }, [submitted]);
 
   const {
     register,
@@ -125,10 +131,12 @@ export function Contact() {
                 <Check className="h-8 w-8 text-foreground/70" />
               </motion.div>
               <motion.h3
+                ref={successRef}
+                tabIndex={-1}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35, duration: 0.4 }}
-                className="mb-2 text-xl font-semibold"
+                className="mb-2 text-xl font-semibold outline-none"
               >
                 {t("form.successTitle")}
               </motion.h3>
@@ -157,35 +165,41 @@ export function Contact() {
               />
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-sm text-foreground/60">
-                    {t("form.name")} <span className="text-foreground/30">*</span>
+                  <Label htmlFor="name" className="text-muted-foreground text-sm">
+                    {t("form.name")} <span aria-hidden="true" className="text-muted-foreground">*</span>
                   </Label>
                   <Input
                     id="name"
+                    aria-required="true"
+                    aria-invalid={errors.name ? true : undefined}
+                    aria-describedby={errors.name ? "name-error" : undefined}
                     {...register("name")}
                     placeholder={t("form.namePlaceholder")}
-                    className={`${inputBase} ${errors.name ? "border-red-400/50" : "border-border"}`}
+                    className={`${inputBase} ${errors.name ? "border-destructive/60" : "border-border"}`}
                   />
-                  <FieldError message={errors.name && t("form.errors.nameRequired")} />
+                  <FieldError id="name-error" message={errors.name && t("form.errors.nameRequired")} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm text-foreground/60">
-                    {t("form.email")} <span className="text-foreground/30">*</span>
+                  <Label htmlFor="email" className="text-muted-foreground text-sm">
+                    {t("form.email")} <span aria-hidden="true" className="text-muted-foreground">*</span>
                   </Label>
                   <Input
                     id="email"
                     type="email"
+                    aria-required="true"
+                    aria-invalid={errors.email ? true : undefined}
+                    aria-describedby={errors.email ? "email-error" : undefined}
                     {...register("email")}
                     placeholder={t("form.emailPlaceholder")}
-                    className={`${inputBase} ${errors.email ? "border-red-400/50" : "border-border"}`}
+                    className={`${inputBase} ${errors.email ? "border-destructive/60" : "border-border"}`}
                   />
-                  <FieldError message={errors.email && t("form.errors.emailRequired")} />
+                  <FieldError id="email-error" message={errors.email && t("form.errors.emailRequired")} />
                 </div>
               </div>
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-sm text-foreground/60">
+                  <Label htmlFor="phone" className="text-muted-foreground text-sm">
                     {t("form.phone")}
                   </Label>
                   <Input
@@ -197,7 +211,7 @@ export function Contact() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="business" className="text-sm text-foreground/60">
+                  <Label htmlFor="business" className="text-muted-foreground text-sm">
                     {t("form.business")}
                   </Label>
                   <Input
@@ -210,13 +224,13 @@ export function Contact() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="interest" className="text-sm text-foreground/60">
+                <Label htmlFor="interest" className="text-muted-foreground text-sm">
                   {t("form.interest")}
                 </Label>
                 <select
                   id="interest"
                   {...register("interest")}
-                  className="flex h-11 w-full rounded-2xl border border-border bg-background/70 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-ochre/50 transition-all duration-200"
+                  className="flex h-11 w-full rounded-2xl border border-border bg-background/70 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-200"
                 >
                   <option value="" className="bg-background text-muted-foreground">
                     {t("form.interestPlaceholder")}
@@ -233,7 +247,7 @@ export function Contact() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="message" className="text-sm text-foreground/60">
+                <Label htmlFor="message" className="text-muted-foreground text-sm">
                   {t("form.message")}
                 </Label>
                 <Textarea
@@ -253,11 +267,9 @@ export function Contact() {
                 <Send className="mr-2 h-4 w-4 transition-transform duration-500 group-hover/roll:translate-x-1 group-hover/roll:-translate-y-0.5" />
                 <RollText>{isSubmitting ? "..." : t("form.submit")}</RollText>
               </Button>
-              {submitError && (
-                <p className="text-center text-sm text-red-400">
-                  {t("form.errors.submit")}
-                </p>
-              )}
+              <p role="alert" className="text-destructive text-center text-sm empty:hidden">
+                {submitError ? t("form.errors.submit") : null}
+              </p>
             </form>
           )}
         </motion.div>

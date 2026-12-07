@@ -4,7 +4,12 @@
         "ai": "AI integration",
         "projects": "Projects",
         "process": "How we work",
-        "contact": "Contact"
+        "contact": "Contact",
+        "home": "Budapest Labs, home",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "toggleTheme": "Light or dark mode",
+        "skip": "Skip to content"
     },
     "hero": {
         "badge": "For SMBs and enterprises",
@@ -173,8 +178,7 @@
                     ]
                 }
             },
-            "techLabel": "Under the hood",
-            "critter": "I do all eight, by the way."
+            "techLabel": "Under the hood"
         },
         "diagram": {
             "invoices": "Invoices",
@@ -444,7 +448,9 @@
                     "He has several years of experience building web and mobile applications. He has worked on business web apps, US healthcare systems, real‑time video communication platforms and mobile apps. His work has included building complex features independently, technical design, and coordinating entire parts of projects. He puts a strong focus on quality execution, user experience and reliable operation."
                 ]
             }
-        }
+        },
+        "more": "Read more",
+        "close": "Close"
     },
     "contact": {
         "label": "Contact",

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn, keepHyphens } from "@/lib/utils";
-import { PixelBubble, PixelCritter } from "@/components/landing/pixel-claude";
+import { PixelCritter } from "@/components/landing/pixel-claude";
 
 // The Szolgáltatások / Így dolgozunk pastels
 const automations = [
@@ -93,7 +93,7 @@ export function AiAutomations() {
                     i === active ? "text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  <span className="text-foreground/40 w-5 text-xs tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true" className="w-5 text-xs tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   {keepHyphens(t(`items.${key}.title`))}
                   {key === "voice" && (
                     <Badge className="bg-brand text-brand-foreground rounded-full px-1.5 py-0 text-[10px]">{t("newBadge")}</Badge>
@@ -117,6 +117,10 @@ export function AiAutomations() {
           <div
             ref={trackRef}
             onScroll={onScroll}
+            // focusable, so keyboard users can scroll it with the arrow keys (phones and tablets have no side menu)
+            tabIndex={0}
+            role="region"
+            aria-label={t("label")}
             className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-3xl border [scrollbar-width:none] lg:h-72 lg:snap-y lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto"
           >
             {automations.map(({ key, icon: Icon, tint, accent }, i) => {
@@ -131,7 +135,7 @@ export function AiAutomations() {
                       <span className="bg-background/80 flex size-10 items-center justify-center rounded-xl shadow-sm">
                         <Icon className="size-4.5" strokeWidth={1.6} />
                       </span>
-                      <span className="text-foreground/50 text-xs font-medium tabular-nums">
+                      <span className="text-foreground/75 text-xs font-medium tabular-nums">
                         {String(i + 1).padStart(2, "0")} / {String(automations.length).padStart(2, "0")}
                       </span>
                     </div>
@@ -152,7 +156,7 @@ export function AiAutomations() {
                       {keepHyphens(t(`items.${key}.example`))}
                     </p>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-foreground/55 mr-1 text-[11px] font-semibold tracking-wide uppercase">{t("techLabel")}</span>
+                      <span className="text-foreground/75 mr-1 text-[11px] font-semibold tracking-wide uppercase">{t("techLabel")}</span>
                       {tools.map((tool) => (
                         <Badge key={tool} variant="outline" className="bg-background/70 border-foreground/10 rounded-md px-2 py-0.5 font-mono text-[11px] tracking-tight">
                           {keepHyphens(tool)}
@@ -174,9 +178,6 @@ export function AiAutomations() {
             )}
           >
             <PixelCritter className="h-4 w-5" />
-            <PixelBubble className={cn("left-auto right-0 translate-x-0", active === automations.length - 1 ? "opacity-100 delay-300" : "opacity-0")}>
-              {t("critter")}
-            </PixelBubble>
           </span>
         </div>
       </div>

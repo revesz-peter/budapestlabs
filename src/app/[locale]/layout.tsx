@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server"
 import { ThemeProvider } from "next-themes"
 import { notFound } from "next/navigation"
 import { routing } from "@/i18n/routing"
+import { ReducedMotion } from "@/components/reduced-motion"
 import "@/app/globals.css"
 
 const inter = Inter({
@@ -105,7 +106,7 @@ export default async function LocaleLayout({
                     enableSystem={false}
                 >
                     <NextIntlClientProvider locale={locale} messages={messages}>
-                        {children}
+                        <ReducedMotion>{children}</ReducedMotion>
                     </NextIntlClientProvider>
                 </ThemeProvider>
             </body>

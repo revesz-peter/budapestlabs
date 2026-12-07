@@ -41,12 +41,14 @@ export function Footer() {
                     {t(`nav.${key}`)}
                   </Link>
                 ))}
+                {/* Building section hidden for now
                 <Link
                   href="/#projects"
                   className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {t("nav.projects")}
                 </Link>
+                */}
                 <Link
                   href="/#contact"
                   className="text-sm text-muted-foreground transition-colors hover:text-foreground"

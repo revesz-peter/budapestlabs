@@ -4,7 +4,12 @@
         "ai": "AI-integráció",
         "projects": "Projektek",
         "process": "Így dolgozunk",
-        "contact": "Kapcsolat"
+        "contact": "Kapcsolat",
+        "home": "Budapest Labs, kezdőlap",
+        "openMenu": "Menü megnyitása",
+        "closeMenu": "Menü bezárása",
+        "toggleTheme": "Világos vagy sötét mód",
+        "skip": "Ugrás a tartalomra"
     },
     "hero": {
         "badge": "KKV-knak és nagyvállalatoknak",
@@ -173,8 +178,7 @@
                     ]
                 }
             },
-            "techLabel": "Technológia",
-            "critter": "Mind a nyolcat én csinálom."
+            "techLabel": "Technológia"
         },
         "diagram": {
             "invoices": "Számlák",
@@ -444,7 +448,9 @@
                     "Több éves tapasztalata van webes és mobil alkalmazások fejlesztésében. Dolgozott üzleti webalkalmazásokon, amerikai egészségügyi rendszereken, valós idejű videókommunikációs platformokon és mobilapplikációkon. Munkái során feladata volt komplex funkciók önálló fejlesztése, technikai tervezés és teljes projektrészek koordinálása. Kiemelt figyelmet fordít a minőségi megvalósításra, a felhasználói élményre és a megbízható működésre."
                 ]
             }
-        }
+        },
+        "more": "Bővebben",
+        "close": "Bezárás"
     },
     "contact": {
         "label": "Kapcsolat",

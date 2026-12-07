@@ -4,7 +4,12 @@
         "ai": "KI-Integration",
         "projects": "Projekte",
         "process": "So arbeiten wir",
-        "contact": "Kontakt"
+        "contact": "Kontakt",
+        "home": "Budapest Labs, Startseite",
+        "openMenu": "Menü öffnen",
+        "closeMenu": "Menü schließen",
+        "toggleTheme": "Heller oder dunkler Modus",
+        "skip": "Zum Inhalt springen"
     },
     "hero": {
         "badge": "Für KMU und Großunternehmen",
@@ -173,8 +178,7 @@
                     ]
                 }
             },
-            "techLabel": "Technik",
-            "critter": "Alle acht mache übrigens ich."
+            "techLabel": "Technik"
         },
         "diagram": {
             "invoices": "Rechnungen",
@@ -444,7 +448,9 @@
                     "Er hat mehrjährige Erfahrung in der Entwicklung von Web- und Mobilanwendungen. Er arbeitete an Business‑Webanwendungen, US‑Gesundheitssystemen, Plattformen für Echtzeit‑Videokommunikation und mobilen Apps. Zu seinen Aufgaben gehörten die eigenständige Entwicklung komplexer Funktionen, technische Konzeption und die Koordination ganzer Projektteile. Besonderen Wert legt er auf hochwertige Umsetzung, Nutzererlebnis und zuverlässigen Betrieb."
                 ]
             }
-        }
+        },
+        "more": "Mehr lesen",
+        "close": "Schließen"
     },
     "contact": {
         "label": "Kontakt",

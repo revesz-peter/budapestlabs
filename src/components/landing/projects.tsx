@@ -51,7 +51,7 @@ const mosaic = buildMosaic();
 
 const tileContent = "flex size-full flex-col items-center justify-center gap-0.5 overflow-hidden p-1.5 text-center md:gap-1";
 const tileName = "max-w-full text-[10px] leading-tight font-medium tracking-tight text-balance md:text-[11px]";
-const tileFocus = "focus-visible:ring-ochre/60 outline-none focus-visible:ring-4";
+const tileFocus = "focus-visible:ring-ring outline-none focus-visible:ring-2";
 
 // The open project lives in the URL hash, so the back button closes it
 const subscribe = (onChange: () => void) => {
@@ -114,7 +114,7 @@ function ExpandableImage({ src, alt, size }: { src: string; alt: string; size: r
     <Dialog.Root>
       <Dialog.Trigger
         aria-label={t("expandImage")}
-        className="group/image focus-visible:ring-ochre/60 relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border outline-none focus-visible:ring-4"
+        className="group/image focus-visible:ring-ring relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border outline-none focus-visible:ring-2"
       >
         <Image src={src} alt={alt} width={width} height={height} sizes="(min-width: 768px) 340px, 100vw" className="h-auto w-full" />
         {/* always visible: touch screens have no hover or zoom cursor to hint at it */}
@@ -202,7 +202,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 </div>
                 <Dialog.Close
                   aria-label={t("close")}
-                  className="text-muted-foreground hover:text-foreground hover:bg-foreground/5 focus-visible:ring-ochre/60 cursor-pointer rounded-full p-2 outline-none transition-colors focus-visible:ring-4"
+                  className="text-muted-foreground hover:text-foreground hover:bg-foreground/5 focus-visible:ring-ring cursor-pointer rounded-full p-2 outline-none transition-colors focus-visible:ring-2"
                 >
                   <X className="size-6" />
                 </Dialog.Close>

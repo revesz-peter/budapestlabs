@@ -3,10 +3,13 @@ import { Navbar } from "@/components/landing/navbar";
 import { Hero } from "@/components/landing/hero";
 import { Services } from "@/components/landing/services";
 import { AiIntegration } from "@/components/landing/ai-integration";
-import { Building } from "@/components/landing/building";
+// import { Building } from "@/components/landing/building";
 import { Team } from "@/components/landing/team";
 import { Contact } from "@/components/landing/contact";
 import { Footer } from "@/components/landing/footer";
+
+// JSON inside <script>: escape "<" so no text can ever close the tag early
+const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 async function JsonLd({ locale }: { locale: string }) {
   const messages = (await import(`@/messages/${locale}.json`)).default;
@@ -63,11 +66,11 @@ async function JsonLd({ locale }: { locale: string }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(organization) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(localBusiness) }}
       />
     </>
   );
@@ -82,7 +85,7 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   return (
-    <main>
+    <main id="main">
       <JsonLd locale={locale} />
       <Navbar />
       <Hero />
@@ -90,7 +93,7 @@ export default async function HomePage({
       <AiIntegration />
       {/* <Process /> hidden for now; component kept in components/landing/process.tsx */}
       {/* <Projects /> hidden for now; component kept in components/landing/projects.tsx */}
-      <Building />
+      {/* <Building /> hidden for now; component kept in components/landing/building.tsx */}
       <Team />
       <Contact />
       <Footer />
